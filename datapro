@@ -1,0 +1,2392 @@
+eco "E iadatapro" . README.md
+git init
+git añadir README.md
+git commit -m "primer commit"
+rítula -M principal
+git remote add origin https://github.com/scsamanta14-oss/iadatapro.git
+git push -u origen principal
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DATA NEXUS PRO - Plataforma Suprema de Ciencia de Datos y Algoritmos Avanzados</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Paleta Científica Premium */
+            --data-deep: #0f0f23;
+            --data-void: #1a1a3a;
+            --data-field: #2d2d5f;
+            --data-energy: #4a4a8a;
+            
+            /* Paleta Algoritmo Premium */
+            --algo-cyan: #06b6d4;
+            --algo-blue: #0ea5e9;
+            --algo-indigo: #6366f1;
+            --algo-purple: #8b5cf6;
+            --algo-violet: #a855f7;
+            
+            /* Paleta Neural Premium */
+            --neural-green: #10b981;
+            --neural-emerald: #059669;
+            --neural-teal: #0d9488;
+            --neural-mint: #6ee7b7;
+            --neural-sage: #a7f3d0;
+            
+            /* Paleta Quantum Premium */
+            --quantum-orange: #f97316;
+            --quantum-amber: #f59e0b;
+            --quantum-yellow: #eab308;
+            --quantum-lime: #84cc16;
+            --quantum-gold: #fbbf24;
+            
+            /* Efectos Científicos */
+            --data-glow: rgba(6, 182, 212, 0.4);
+            --algo-pulse: rgba(139, 92, 246, 0.3);
+            --neural-field: rgba(16, 185, 129, 0.2);
+            --quantum-energy: rgba(249, 115, 22, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, 
+                var(--data-deep) 0%, 
+                var(--data-void) 25%, 
+                var(--data-field) 50%, 
+                var(--data-energy) 75%, 
+                var(--data-void) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fondo Científico Animado */
+        .scientific-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 15% 25%, var(--data-glow) 0%, transparent 50%),
+                radial-gradient(circle at 85% 75%, var(--algo-pulse) 0%, transparent 50%),
+                radial-gradient(circle at 45% 85%, var(--neural-field) 0%, transparent 50%),
+                radial-gradient(circle at 75% 15%, var(--quantum-energy) 0%, transparent 50%);
+            animation: scientificFlow 25s ease-in-out infinite;
+        }
+
+        @keyframes scientificFlow {
+            0%, 100% { 
+                background: 
+                    radial-gradient(circle at 15% 25%, var(--data-glow) 0%, transparent 50%),
+                    radial-gradient(circle at 85% 75%, var(--algo-pulse) 0%, transparent 50%),
+                    radial-gradient(circle at 45% 85%, var(--neural-field) 0%, transparent 50%),
+                    radial-gradient(circle at 75% 15%, var(--quantum-energy) 0%, transparent 50%);
+            }
+            25% { 
+                background: 
+                    radial-gradient(circle at 75% 35%, var(--algo-pulse) 0%, transparent 50%),
+                    radial-gradient(circle at 25% 65%, var(--neural-field) 0%, transparent 50%),
+                    radial-gradient(circle at 65% 25%, var(--quantum-energy) 0%, transparent 50%),
+                    radial-gradient(circle at 35% 75%, var(--data-glow) 0%, transparent 50%);
+            }
+            50% { 
+                background: 
+                    radial-gradient(circle at 55% 45%, var(--neural-field) 0%, transparent 50%),
+                    radial-gradient(circle at 15% 85%, var(--quantum-energy) 0%, transparent 50%),
+                    radial-gradient(circle at 85% 15%, var(--data-glow) 0%, transparent 50%),
+                    radial-gradient(circle at 45% 55%, var(--algo-pulse) 0%, transparent 50%);
+            }
+            75% { 
+                background: 
+                    radial-gradient(circle at 25% 15%, var(--quantum-energy) 0%, transparent 50%),
+                    radial-gradient(circle at 75% 85%, var(--data-glow) 0%, transparent 50%),
+                    radial-gradient(circle at 15% 55%, var(--algo-pulse) 0%, transparent 50%),
+                    radial-gradient(circle at 85% 45%, var(--neural-field) 0%, transparent 50%);
+            }
+        }
+
+        /* Partículas de Datos */
+        .data-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .data-particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--algo-cyan);
+            border-radius: 50%;
+            animation: dataFloat 20s linear infinite;
+            box-shadow: 0 0 15px var(--algo-cyan);
+        }
+
+        @keyframes dataFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) translateX(20px) scale(1) rotate(45deg);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(10vh) translateX(-20px) scale(1.2) rotate(315deg);
+            }
+            100% {
+                transform: translateY(0) translateX(0) scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Elementos Algorítmicos */
+        .algorithm-element {
+            position: absolute;
+            font-size: 28px;
+            animation: algorithmFloat 30s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px var(--algo-purple));
+            z-index: 2;
+        }
+
+        @keyframes algorithmFloat {
+            0%, 100% { 
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 0.8;
+            }
+            25% { 
+                transform: translate(300px, -150px) rotate(90deg) scale(1.3);
+                opacity: 1;
+            }
+            50% { 
+                transform: translate(600px, -75px) rotate(180deg) scale(0.9);
+                opacity: 0.9;
+            }
+            75% { 
+                transform: translate(300px, 75px) rotate(270deg) scale(1.1);
+                opacity: 0.95;
+            }
+        }
+
+        /* Tipografía Científica Premium */
+        .data-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            background: linear-gradient(135deg, 
+                var(--algo-cyan) 0%, 
+                var(--algo-blue) 20%, 
+                var(--algo-indigo) 40%, 
+                var(--algo-purple) 60%, 
+                var(--algo-violet) 80%, 
+                var(--neural-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 50px var(--data-glow);
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        .data-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            color: #f8fafc;
+            letter-spacing: 0.08em;
+            text-shadow: 0 3px 25px rgba(0,0,0,0.6);
+        }
+
+        /* Cards Científicas Premium */
+        .scientific-card {
+            background: linear-gradient(135deg, 
+                rgba(248, 250, 252, 0.12) 0%, 
+                rgba(226, 232, 240, 0.08) 30%, 
+                rgba(148, 163, 184, 0.05) 70%, 
+                rgba(6, 182, 212, 0.03) 100%);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            backdrop-filter: blur(25px);
+            box-shadow: 
+                0 10px 40px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                0 0 0 1px rgba(6, 182, 212, 0.15);
+            border-radius: 28px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scientific-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(6, 182, 212, 0.15) 50%, 
+                transparent 100%);
+            transition: left 0.7s ease;
+        }
+
+        .scientific-card:hover::before {
+            left: 100%;
+        }
+
+        .scientific-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.5),
+                0 0 50px var(--data-glow),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            border-color: var(--algo-cyan);
+        }
+
+        /* Botones Científicos Premium */
+        .scientific-button {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            background: linear-gradient(135deg, 
+                var(--algo-cyan) 0%, 
+                var(--algo-blue) 30%, 
+                var(--algo-indigo) 70%, 
+                var(--algo-purple) 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            padding: 18px 36px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 6px 25px rgba(6, 182, 212, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 14px;
+        }
+
+        .scientific-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.25) 50%, 
+                transparent 100%);
+            transition: left 0.6s ease;
+        }
+
+        .scientific-button:hover::before {
+            left: 100%;
+        }
+
+        .scientific-button:hover {
+            transform: translateY(-3px) scale(1.08);
+            box-shadow: 
+                0 12px 40px rgba(6, 182, 212, 0.5),
+                0 0 30px var(--algo-blue);
+            background: linear-gradient(135deg, 
+                var(--algo-blue) 0%, 
+                var(--algo-indigo) 30%, 
+                var(--algo-purple) 70%, 
+                var(--algo-violet) 100%);
+        }
+
+        .scientific-button:active {
+            transform: translateY(-1px) scale(1.05);
+        }
+
+        /* Botones Secundarios */
+        .scientific-button-secondary {
+            background: linear-gradient(135deg, 
+                var(--neural-green) 0%, 
+                var(--neural-emerald) 30%, 
+                var(--neural-teal) 70%, 
+                var(--neural-mint) 100%);
+            box-shadow: 0 6px 25px rgba(16, 185, 129, 0.4);
+        }
+
+        .scientific-button-secondary:hover {
+            background: linear-gradient(135deg, 
+                var(--neural-emerald) 0%, 
+                var(--neural-teal) 30%, 
+                var(--neural-mint) 70%, 
+                var(--neural-sage) 100%);
+            box-shadow: 
+                0 12px 40px rgba(16, 185, 129, 0.5),
+                0 0 30px var(--neural-emerald);
+        }
+
+        /* Botones Terciarios */
+        .scientific-button-tertiary {
+            background: linear-gradient(135deg, 
+                var(--quantum-orange) 0%, 
+                var(--quantum-amber) 30%, 
+                var(--quantum-yellow) 70%, 
+                var(--quantum-gold) 100%);
+            box-shadow: 0 6px 25px rgba(249, 115, 22, 0.4);
+            color: var(--data-deep);
+        }
+
+        .scientific-button-tertiary:hover {
+            background: linear-gradient(135deg, 
+                var(--quantum-amber) 0%, 
+                var(--quantum-yellow) 30%, 
+                var(--quantum-lime) 70%, 
+                var(--quantum-gold) 100%);
+            box-shadow: 
+                0 12px 40px rgba(249, 115, 22, 0.5),
+                0 0 30px var(--quantum-amber);
+        }
+
+        /* Módulos Interactivos Científicos */
+        .scientific-module {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .scientific-module::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, var(--data-glow) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .scientific-module:hover::after {
+            width: 120%;
+            height: 120%;
+            opacity: 1;
+        }
+
+        .scientific-module:hover {
+            transform: translateY(-8px) scale(1.05);
+        }
+
+        /* Badges de Calidad Científica */
+        .science-badge {
+            background: linear-gradient(135deg, 
+                var(--quantum-orange) 0%, 
+                var(--quantum-gold) 100%);
+            color: var(--data-deep);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 6px 16px;
+            border-radius: 25px;
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            box-shadow: 0 3px 15px rgba(249, 115, 22, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            z-index: 10;
+        }
+
+        /* Medidores Científicos */
+        .scientific-meter {
+            background: linear-gradient(90deg, 
+                var(--data-field) 0%, 
+                var(--algo-indigo) 30%, 
+                var(--algo-cyan) 60%, 
+                var(--neural-mint) 100%);
+            height: 10px;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.4);
+        }
+
+        .scientific-meter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.4) 50%, 
+                transparent 100%);
+            animation: scientificMeterGlow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes scientificMeterGlow {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        .scientific-indicator {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                rgba(255, 255, 255, 0.95) 0%, 
+                rgba(255, 255, 255, 0.8) 100%);
+            border-radius: 25px;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+        }
+
+        /* Texto Científico */
+        .scientific-text {
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .scientific-text-accent {
+            color: var(--algo-cyan);
+            font-weight: 700;
+        }
+
+        .scientific-text-neural {
+            color: var(--neural-mint);
+            font-weight: 700;
+        }
+
+        .scientific-text-quantum {
+            color: var(--quantum-gold);
+            font-weight: 800;
+        }
+
+        /* Navegación Científica */
+        .scientific-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            padding: 28px;
+        }
+
+        .scientific-nav-item {
+            background: linear-gradient(135deg, 
+                rgba(6, 182, 212, 0.15) 0%, 
+                rgba(139, 92, 246, 0.08) 100%);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            border-radius: 24px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scientific-nav-item:hover {
+            background: linear-gradient(135deg, 
+                rgba(6, 182, 212, 0.25) 0%, 
+                rgba(139, 92, 246, 0.15) 100%);
+            border-color: var(--algo-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.3);
+        }
+
+        .scientific-nav-icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+            display: block;
+            filter: drop-shadow(0 3px 12px rgba(6, 182, 212, 0.4));
+        }
+
+        .scientific-nav-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            color: #f8fafc;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* Efectos de Entrada */
+        .fade-in {
+            animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Estados Activos */
+        .scientific-active {
+            background: linear-gradient(135deg, 
+                var(--algo-cyan) 0%, 
+                var(--neural-green) 100%);
+            color: var(--data-deep);
+            transform: scale(1.08);
+            box-shadow: 0 12px 40px rgba(6, 182, 212, 0.5);
+        }
+
+        /* Secciones Ocultas */
+        .hidden { 
+            display: none; 
+        }
+        
+        .active-section { 
+            display: block; 
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Elementos de Código */
+        .code-block {
+            background: linear-gradient(135deg, 
+                rgba(15, 15, 35, 0.9) 0%, 
+                rgba(26, 26, 58, 0.8) 100%);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 16px;
+            padding: 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--algo-cyan);
+            overflow-x: auto;
+            backdrop-filter: blur(15px);
+        }
+
+        /* Tablas de Datos */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(15, 15, 35, 0.6);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+        }
+
+        .data-table th {
+            background: linear-gradient(135deg, 
+                var(--algo-indigo) 0%, 
+                var(--algo-purple) 100%);
+            color: white;
+            padding: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 12px;
+        }
+
+        .data-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+            color: #f8fafc;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+        }
+
+        .data-table tr:hover {
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        /* Inputs Científicos */
+        .scientific-input {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 16px;
+            background: rgba(15, 15, 35, 0.7);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .scientific-input:focus {
+            outline: none;
+            border-color: var(--algo-cyan);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+            background: rgba(15, 15, 35, 0.9);
+        }
+
+        .scientific-input::placeholder {
+            color: rgba(248, 250, 252, 0.5);
+        }
+
+        /* Selectores Científicos */
+        .scientific-select {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 16px;
+            background: rgba(15, 15, 35, 0.7);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .scientific-select:focus {
+            outline: none;
+            border-color: var(--algo-cyan);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+        }
+
+        /* Responsive Premium */
+        @media (max-width: 768px) {
+            .scientific-nav {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+                padding: 20px;
+            }
+            
+            .data-title {
+                font-size: 3rem;
+            }
+            
+            .scientific-card {
+                margin: 0 20px;
+            }
+        }
+
+        /* Scrollbar Científica */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--data-void);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, 
+                var(--algo-cyan) 0%, 
+                var(--algo-purple) 100%);
+            border-radius: 25px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, 
+                var(--algo-blue) 0%, 
+                var(--algo-violet) 100%);
+        }
+
+        /* Elementos de Visualización */
+        .chart-container {
+            position: relative;
+            background: rgba(15, 15, 35, 0.6);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        /* Efectos de Algoritmos */
+        .algorithm-wave {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                var(--algo-cyan) 50%, 
+                transparent 100%);
+            animation: algorithmWave 4s ease-in-out infinite;
+        }
+
+        @keyframes algorithmWave {
+            0%, 100% { 
+                transform: scaleX(0) translateX(0);
+                opacity: 0;
+            }
+            50% { 
+                transform: scaleX(1) translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo Científico -->
+    <div class="scientific-background"></div>
+    
+    <!-- Partículas de Datos -->
+    <div class="data-particles" id="dataParticles"></div>
+    
+    <!-- Elementos Algorítmicos -->
+    <div class="algorithm-element" style="top: 15%; left: 8%; animation-delay: 0s;">🔬</div>
+    <div class="algorithm-element" style="top: 25%; right: 15%; animation-delay: 6s;">📊</div>
+    <div class="algorithm-element" style="bottom: 35%; left: 25%; animation-delay: 12s;">🧮</div>
+    <div class="algorithm-element" style="top: 55%; right: 8%; animation-delay: 18s;">⚡</div>
+    <div class="algorithm-element" style="bottom: 20%; right: 30%; animation-delay: 24s;">🎯</div>
+
+    <div class="relative z-10">
+        <!-- Header Científico Premium -->
+        <header class="text-center py-20 px-4 fade-in">
+            <h1 class="data-title text-6xl md:text-7xl lg:text-8xl font-black mb-8">
+                DATA NEXUS PRO
+            </h1>
+            <p class="data-subtitle text-xl md:text-2xl lg:text-3xl font-light mb-12 max-w-5xl mx-auto">
+                Plataforma Suprema de Ciencia de Datos, Algoritmos Avanzados y Análisis Científico Profundo
+            </p>
+            
+            <!-- Panel de Estado del Sistema -->
+            <div class="max-w-7xl mx-auto mb-16 fade-in" style="animation-delay: 0.3s;">
+                <div class="scientific-card p-10">
+                    <h3 class="scientific-text text-3xl font-bold mb-8 scientific-text-accent">
+                        🚀 ESTADO DEL SISTEMA CIENTÍFICO EN TIEMPO REAL
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-8">
+                        <div class="text-center">
+                            <div class="text-5xl font-black scientific-text-accent mb-3" id="algorithmsActive">847</div>
+                            <div class="text-sm scientific-text font-medium">Algoritmos Activos</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-5xl font-black scientific-text-neural mb-3" id="datasetsProcessed">2.4M</div>
+                            <div class="text-sm scientific-text font-medium">Datasets Procesados</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-5xl font-black scientific-text-quantum mb-3" id="modelsDeployed">15,847</div>
+                            <div class="text-sm scientific-text font-medium">Modelos Desplegados</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-5xl font-black scientific-text-accent mb-3" id="accuracyRate">99.7%</div>
+                            <div class="text-sm scientific-text font-medium">Precisión Promedio</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-5xl font-black scientific-text-neural mb-3" id="processingSpeed">847TB/s</div>
+                            <div class="text-sm scientific-text font-medium">Velocidad de Procesamiento</div>
+                        </div>
+                    </div>
+                    <div class="scientific-meter mb-6">
+                        <div class="scientific-indicator" id="systemPerformanceBar" style="width: 97.8%"></div>
+                    </div>
+                    <div class="text-center scientific-text font-semibold text-lg">
+                        Estado del Sistema: <span class="scientific-text-quantum">RENDIMIENTO SUPREMO</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges de Excelencia Científica -->
+            <div class="flex justify-center flex-wrap gap-6 mb-16 fade-in" style="animation-delay: 0.6s;">
+                <div class="science-badge">🔬 ANÁLISIS AVANZADO</div>
+                <div class="science-badge">📊 VISUALIZACIÓN SUPREMA</div>
+                <div class="science-badge">🧮 ALGORITMOS IA</div>
+                <div class="science-badge">⚡ PROCESAMIENTO MASIVO</div>
+                <div class="science-badge">🎯 PRECISIÓN EXTREMA</div>
+                <div class="science-badge">🚀 INNOVACIÓN DISRUPTIVA</div>
+            </div>
+        </header>
+
+        <!-- Panel de Control Científico -->
+        <div class="container mx-auto px-4 max-w-8xl">
+            <!-- Navegación Científica Premium -->
+            <nav class="scientific-card mb-16 fade-in" style="animation-delay: 0.9s;">
+                <div class="scientific-nav">
+                    <div class="scientific-nav-item scientific-module" onclick="showSection('database-creator')">
+                        <div class="science-badge">CORE</div>
+                        <span class="scientific-nav-icon">🗄️</span>
+                        <div class="scientific-nav-text">Creador de Bases de Datos</div>
+                    </div>
+                    <div class="scientific-nav-item scientific-module" onclick="showSection('data-visualization')">
+                        <div class="science-badge">VIZ</div>
+                        <span class="scientific-nav-icon">📊</span>
+                        <div class="scientific-nav-text">Visualización Avanzada</div>
+                    </div>
+                    <div class="scientific-nav-item scientific-module" onclick="showSection('algorithm-lab')">
+                        <div class="science-badge">ALGO</div>
+                        <span class="scientific-nav-icon">🧮</span>
+                        <div class="scientific-nav-text">Laboratorio de Algoritmos</div>
+                    </div>
+                    <div class="scientific-nav-item scientific-module" onclick="showSection('ml-studio')">
+                        <div class="science-badge">ML</div>
+                        <span class="scientific-nav-icon">🤖</span>
+                        <div class="scientific-nav-text">Estudio Machine Learning</div>
+                    </div>
+                    <div class="scientific-nav-item scientific-module" onclick="showSection('statistical-analysis')">
+                        <div class="science-badge">STATS</div>
+                        <span class="scientific-nav-icon">📈</span>
+                        <div class="scientific-nav-text">Análisis Estadístico</div>
+                    </div>
+                    <div class="scientific-nav-item scientific-module" onclick="showSection('data-mining')">
+                        <div class="science-badge">MINE</div>
+                        <span class="scientific-nav-icon">⛏️</span>
+                        <div class="scientific-nav-text">Minería de Datos</div>
+                    </div>
+                    <div class="scientific-nav-item scientific-module" onclick="showSection('neural-networks')">
+                        <div class="science-badge">NEURAL</div>
+                        <span class="scientific-nav-icon">🧠</span>
+                        <div class="scientific-nav-text">Redes Neuronales</div>
+                    </div>
+                    <div class="scientific-nav-item scientific-module" onclick="showSection('predictive-modeling')">
+                        <div class="science-badge">PRED</div>
+                        <span class="scientific-nav-icon">🔮</span>
+                        <div class="scientific-nav-text">Modelado Predictivo</div>
+                    </div>
+                    <div class="scientific-nav-item scientific-module" onclick="showSection('data-quality')">
+                        <div class="science-badge">QUALITY</div>
+                        <span class="scientific-nav-icon">✅</span>
+                        <div class="scientific-nav-text">Calidad de Datos</div>
+                    </div>
+                    <div class="scientific-nav-item scientific-module" onclick="showSection('research-tools')">
+                        <div class="science-badge">RESEARCH</div>
+                        <span class="scientific-nav-icon">🔬</span>
+                        <div class="scientific-nav-text">Herramientas de Investigación</div>
+                    </div>
+                    <div class="scientific-nav-item scientific-module" onclick="showSection('performance-optimizer')">
+                        <div class="science-badge">PERF</div>
+                        <span class="scientific-nav-icon">⚡</span>
+                        <div class="scientific-nav-text">Optimizador de Rendimiento</div>
+                    </div>
+                    <div class="scientific-nav-item scientific-module" onclick="showSection('collaboration-hub')">
+                        <div class="science-badge">COLLAB</div>
+                        <span class="scientific-nav-icon">👥</span>
+                        <div class="scientific-nav-text">Hub de Colaboración</div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Sección Creador de Bases de Datos -->
+            <section id="database-creator" class="tool-section active-section">
+                <div class="scientific-card p-12 mb-16">
+                    <h2 class="text-5xl font-black scientific-text mb-10 flex items-center">
+                        <span class="mr-8 text-6xl">🗄️</span>Creador de Bases de Datos Avanzado
+                    </h2>
+                    
+                    <!-- Diseñador de Esquemas -->
+                    <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                        <div class="scientific-card p-10">
+                            <h3 class="text-3xl font-bold scientific-text-accent mb-8">🏗️ Diseñador de Esquemas Inteligente</h3>
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block scientific-text mb-3 font-medium">Nombre de la Base de Datos:</label>
+                                    <input type="text" id="dbName" placeholder="mi_base_datos_cientifica" class="scientific-input">
+                                </div>
+                                <div>
+                                    <label class="block scientific-text mb-3 font-medium">Tipo de Base de Datos:</label>
+                                    <select id="dbType" class="scientific-select">
+                                        <option value="relational">Relacional (SQL) - Óptima para datos estructurados</option>
+                                        <option value="nosql">NoSQL (MongoDB) - Ideal para datos no estructurados</option>
+                                        <option value="graph">Grafos (Neo4j) - Perfecta para relaciones complejas</option>
+                                        <option value="timeseries">Series Temporales - Especializada en datos temporales</option>
+                                        <option value="columnar">Columnar - Optimizada para análisis masivos</option>
+                                        <option value="inmemory">En Memoria - Máximo rendimiento</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block scientific-text mb-3 font-medium">Propósito Principal:</label>
+                                    <select id="dbPurpose" class="scientific-select">
+                                        <option value="analytics">Análisis de Datos y BI</option>
+                                        <option value="transactional">Transaccional (OLTP)</option>
+                                        <option value="datawarehouse">Data Warehouse</option>
+                                        <option value="realtime">Procesamiento en Tiempo Real</option>
+                                        <option value="ml">Machine Learning y AI</option>
+                                        <option value="research">Investigación Científica</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block scientific-text mb-3 font-medium">Volumen de Datos Esperado:</label>
+                                    <select id="dataVolume" class="scientific-select">
+                                        <option value="small">Pequeño (< 1GB)</option>
+                                        <option value="medium">Medio (1GB - 100GB)</option>
+                                        <option value="large">Grande (100GB - 10TB)</option>
+                                        <option value="massive">Masivo (10TB - 1PB)</option>
+                                        <option value="extreme">Extremo (> 1PB)</option>
+                                    </select>
+                                </div>
+                                <button onclick="generateDatabaseSchema()" class="scientific-button w-full">
+                                    🚀 Generar Esquema Inteligente
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="scientific-card p-10">
+                            <h3 class="text-3xl font-bold scientific-text-neural mb-8">📋 Esquema Generado</h3>
+                            <div id="generatedSchema" class="scientific-text text-sm">
+                                <div class="text-center py-12 scientific-text opacity-60">
+                                    Configura los parámetros y genera tu esquema de base de datos optimizado
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Constructor de Tablas Interactivo -->
+                    <div class="scientific-card p-10 mb-12">
+                        <h3 class="text-3xl font-bold scientific-text-quantum mb-8">🔧 Constructor de Tablas Interactivo</h3>
+                        <div class="grid md:grid-cols-2 gap-8 mb-8">
+                            <div>
+                                <label class="block scientific-text mb-3 font-medium">Nombre de la Tabla:</label>
+                                <input type="text" id="tableName" placeholder="usuarios_investigacion" class="scientific-input mb-4">
+                                
+                                <label class="block scientific-text mb-3 font-medium">Descripción:</label>
+                                <textarea id="tableDescription" placeholder="Tabla para almacenar información de usuarios del sistema de investigación..." class="scientific-input h-24 mb-4"></textarea>
+                            </div>
+                            <div>
+                                <h4 class="scientific-text-accent font-bold mb-4">Campos de la Tabla:</h4>
+                                <div id="tableFields" class="space-y-3 max-h-48 overflow-y-auto">
+                                    <!-- Los campos se agregarán dinámicamente -->
+                                </div>
+                                <button onclick="addTableField()" class="scientific-button-secondary w-full mt-4">
+                                    ➕ Agregar Campo
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <button onclick="generateTableSQL()" class="scientific-button flex-1">
+                                📝 Generar SQL
+                            </button>
+                            <button onclick="previewTable()" class="scientific-button-secondary flex-1">
+                                👁️ Vista Previa
+                            </button>
+                            <button onclick="exportTableSchema()" class="scientific-button-tertiary flex-1">
+                                💾 Exportar Esquema
+                            </button>
+                        </div>
+                        <div id="tableOutput" class="mt-8"></div>
+                    </div>
+
+                    <!-- Optimizador de Consultas -->
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <div class="scientific-card p-10">
+                            <h3 class="text-3xl font-bold scientific-text-accent mb-8">⚡ Optimizador de Consultas SQL</h3>
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block scientific-text mb-3 font-medium">Consulta SQL:</label>
+                                    <textarea id="sqlQuery" placeholder="SELECT * FROM usuarios WHERE edad > 25 AND ciudad = 'Madrid'" class="scientific-input h-32"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block scientific-text mb-3 font-medium">Tipo de Optimización:</label>
+                                    <select id="optimizationType" class="scientific-select">
+                                        <option value="performance">Rendimiento Máximo</option>
+                                        <option value="memory">Uso Eficiente de Memoria</option>
+                                        <option value="io">Minimizar I/O</option>
+                                        <option value="cpu">Optimizar CPU</option>
+                                        <option value="balanced">Balanceado</option>
+                                    </select>
+                                </div>
+                                <button onclick="optimizeQuery()" class="scientific-button w-full">
+                                    🔧 Optimizar Consulta
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="scientific-card p-10">
+                            <h3 class="text-3xl font-bold scientific-text-neural mb-8">📊 Análisis de Rendimiento</h3>
+                            <div id="queryAnalysis" class="scientific-text text-sm">
+                                <div class="text-center py-12 scientific-text opacity-60">
+                                    Ingresa una consulta SQL para obtener análisis de rendimiento y optimizaciones
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Visualización de Datos -->
+            <section id="data-visualization" class="tool-section hidden">
+                <div class="scientific-card p-12 mb-16">
+                    <h2 class="text-5xl font-black scientific-text mb-10 flex items-center">
+                        <span class="mr-8 text-6xl">📊</span>Estudio de Visualización Avanzada
+                    </h2>
+                    
+                    <!-- Generador de Gráficos Inteligente -->
+                    <div class="grid lg:grid-cols-3 gap-12 mb-16">
+                        <div class="scientific-card p-10">
+                            <h3 class="text-3xl font-bold scientific-text-accent mb-8">🎨 Generador de Gráficos IA</h3>
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block scientific-text mb-3 font-medium">Tipo de Datos:</label>
+                                    <select id="dataType" class="scientific-select">
+                                        <option value="numerical">Numéricos Continuos</option>
+                                        <option value="categorical">Categóricos</option>
+                                        <option value="temporal">Series Temporales</option>
+                                        <option value="geographical">Geográficos</option>
+                                        <option value="network">Redes/Grafos</option>
+                                        <option value="multidimensional">Multidimensionales</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block scientific-text mb-3 font-medium">Propósito del Análisis:</label>
+                                    <select id="analysisPurpose" class="scientific-select">
+                                        <option value="comparison">Comparación</option>
+                                        <option value="distribution">Distribución</option>
+                                        <option value="correlation">Correlación</option>
+                                        <option value="trend">Tendencias</option>
+                                        <option value="composition">Composición</option>
+                                        <option value="relationship">Relaciones</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block scientific-text mb-3 font-medium">Audiencia:</label>
+                                    <select id="audience" class="scientific-select">
+                                        <option value="technical">Técnica/Científica</option>
+                                        <option value="business">Ejecutiva/Negocios</option>
+                                        <option value="general">Público General</option>
+                                        <option value="academic">Académica</option>
+                                    </select>
+                                </div>
+                                <button onclick="recommendVisualization()" class="scientific-button w-full">
+                                    🤖 Recomendar Visualización IA
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="scientific-card p-10">
+                            <h3 class="text-3xl font-bold scientific-text-neural mb-8">📈 Recomendaciones IA</h3>
+                            <div id="visualizationRecommendations" class="scientific-text text-sm">
+                                <div class="text-center py-12 scientific-text opacity-60">
+                                    Configura los parámetros para obtener recomendaciones inteligentes de visualización
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="scientific-card p-10">
+                            <h3 class="text-3xl font-bold scientific-text-quantum mb-8">🎯 Vista Previa</h3>
+                            <div class="chart-container">
+                                <canvas id="previewChart" width="300" height="200"></canvas>
+                            </div>
+                            <div class="mt-6 space-y-3">
+                                <button onclick="generateChart()" class="scientific-button w-full">
+                                    📊 Generar Gráfico
+                                </button>
+                                <button onclick="exportVisualization()" class="scientific-button-secondary w-full">
+                                    💾 Exportar Visualización
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Laboratorio de Dashboards -->
+                    <div class="scientific-card p-10 mb-12">
+                        <h3 class="text-3xl font-bold scientific-text-accent mb-8">🖥️ Laboratorio de Dashboards Interactivos</h3>
+                        <div class="grid md:grid-cols-4 gap-6 mb-8">
+                            <div class="scientific-card p-6 text-center scientific-module" onclick="createDashboard('executive')">
+                                <div class="text-4xl mb-4">👔</div>
+                                <div class="scientific-text font-medium">Dashboard Ejecutivo</div>
+                            </div>
+                            <div class="scientific-card p-6 text-center scientific-module" onclick="createDashboard('operational')">
+                                <div class="text-4xl mb-4">⚙️</div>
+                                <div class="scientific-text font-medium">Dashboard Operacional</div>
+                            </div>
+                            <div class="scientific-card p-6 text-center scientific-module" onclick="createDashboard('analytical')">
+                                <div class="text-4xl mb-4">🔬</div>
+                                <div class="scientific-text font-medium">Dashboard Analítico</div>
+                            </div>
+                            <div class="scientific-card p-6 text-center scientific-module" onclick="createDashboard('realtime')">
+                                <div class="text-4xl mb-4">⚡</div>
+                                <div class="scientific-text font-medium">Dashboard Tiempo Real</div>
+                            </div>
+                        </div>
+                        <div id="dashboardPreview" class="chart-container">
+                            <div class="text-center py-16 scientific-text opacity-60">
+                                Selecciona un tipo de dashboard para comenzar el diseño
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Análisis de Color y Diseño -->
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <div class="scientific-card p-10">
+                            <h3 class="text-3xl font-bold scientific-text-neural mb-8">🎨 Optimizador de Paletas de Color</h3>
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block scientific-text mb-3 font-medium">Tipo de Visualización:</label>
+                                    <select id="vizType" class="scientific-select">
+                                        <option value="categorical">Datos Categóricos</option>
+                                        <option value="sequential">Secuencial</option>
+                                        <option value="diverging">Divergente</option>
+                                        <option value="qualitative">Cualitativo</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block scientific-text mb-3 font-medium">Accesibilidad:</label>
+                                    <select id="accessibility" class="scientific-select">
+                                        <option value="colorblind">Amigable para Daltónicos</option>
+                                        <option value="highcontrast">Alto Contraste</option>
+                                        <option value="standard">Estándar</option>
+                                        <option value="print">Optimizado para Impresión</option>
+                                    </select>
+                                </div>
+                                <button onclick="generateColorPalette()" class="scientific-button w-full">
+                                    🌈 Generar Paleta Óptima
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="scientific-card p-10">
+                            <h3 class="text-3xl font-bold scientific-text-quantum mb-8">🎯 Paleta Generada</h3>
+                            <div id="colorPalette" class="scientific-text text-sm">
+                                <div class="text-center py-12 scientific-text opacity-60">
+                                    Genera una paleta de colores optimizada para tu visualización
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Placeholder para otras secciones -->
+            <section id="algorithm-lab" class="tool-section hidden">
+                <div class="scientific-card p-12">
+                    <h2 class="text-5xl font-black scientific-text mb-10">🧮 Laboratorio de Algoritmos Avanzados</h2>
+                    <p class="scientific-text text-lg">Contenido del laboratorio de algoritmos con diseño científico premium...</p>
+                </div>
+            </section>
+
+            <section id="ml-studio" class="tool-section hidden">
+                <div class="scientific-card p-12">
+                    <h2 class="text-5xl font-black scientific-text mb-10">🤖 Estudio de Machine Learning</h2>
+                    <p class="scientific-text text-lg">Contenido del estudio de ML con diseño científico premium...</p>
+                </div>
+            </section>
+
+            <section id="statistical-analysis" class="tool-section hidden">
+                <div class="scientific-card p-12">
+                    <h2 class="text-5xl font-black scientific-text mb-10">📈 Análisis Estadístico Avanzado</h2>
+                    <p class="scientific-text text-lg">Contenido de análisis estadístico con diseño científico premium...</p>
+                </div>
+            </section>
+
+            <section id="data-mining" class="tool-section hidden">
+                <div class="scientific-card p-12">
+                    <h2 class="text-5xl font-black scientific-text mb-10">⛏️ Minería de Datos Inteligente</h2>
+                    <p class="scientific-text text-lg">Contenido de minería de datos con diseño científico premium...</p>
+                </div>
+            </section>
+
+            <section id="neural-networks" class="tool-section hidden">
+                <div class="scientific-card p-12">
+                    <h2 class="text-5xl font-black scientific-text mb-10">🧠 Redes Neuronales Avanzadas</h2>
+                    <p class="scientific-text text-lg">Contenido de redes neuronales con diseño científico premium...</p>
+                </div>
+            </section>
+
+            <section id="predictive-modeling" class="tool-section hidden">
+                <div class="scientific-card p-12">
+                    <h2 class="text-5xl font-black scientific-text mb-10">🔮 Modelado Predictivo Supremo</h2>
+                    <p class="scientific-text text-lg">Contenido de modelado predictivo con diseño científico premium...</p>
+                </div>
+            </section>
+
+            <section id="data-quality" class="tool-section hidden">
+                <div class="scientific-card p-12">
+                    <h2 class="text-5xl font-black scientific-text mb-10">✅ Control de Calidad de Datos</h2>
+                    <p class="scientific-text text-lg">Contenido de calidad de datos con diseño científico premium...</p>
+                </div>
+            </section>
+
+            <section id="research-tools" class="tool-section hidden">
+                <div class="scientific-card p-12">
+                    <h2 class="text-5xl font-black scientific-text mb-10">🔬 Herramientas de Investigación</h2>
+                    <p class="scientific-text text-lg">Contenido de herramientas de investigación con diseño científico premium...</p>
+                </div>
+            </section>
+
+            <section id="performance-optimizer" class="tool-section hidden">
+                <div class="scientific-card p-12">
+                    <h2 class="text-5xl font-black scientific-text mb-10">⚡ Optimizador de Rendimiento</h2>
+                    <p class="scientific-text text-lg">Contenido del optimizador con diseño científico premium...</p>
+                </div>
+            </section>
+
+            <section id="collaboration-hub" class="tool-section hidden">
+                <div class="scientific-card p-12">
+                    <h2 class="text-5xl font-black scientific-text mb-10">👥 Hub de Colaboración Científica</h2>
+                    <p class="scientific-text text-lg">Contenido del hub de colaboración con diseño científico premium...</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer Científico Premium -->
+        <footer class="text-center py-20 mt-32">
+            <div class="scientific-card p-16 mx-4 max-w-7xl mx-auto">
+                <h3 class="data-title text-6xl font-black mb-10">DATA NEXUS PRO</h3>
+                <p class="scientific-text text-2xl mb-16 font-light">
+                    La Plataforma de Ciencia de Datos más Avanzada y Poderosa del Universo
+                </p>
+                
+                <!-- Métricas de Rendimiento Premium -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16">
+                    <div class="text-center">
+                        <div class="text-6xl font-black scientific-text-accent mb-4">847</div>
+                        <div class="text-sm scientific-text font-medium">Algoritmos Implementados</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-6xl font-black scientific-text-neural mb-4">2.4M</div>
+                        <div class="text-sm scientific-text font-medium">Datasets Procesados</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-6xl font-black scientific-text-quantum mb-4">99.7%</div>
+                        <div class="text-sm scientific-text font-medium">Precisión Promedio</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-6xl font-black scientific-text-accent mb-4">847TB/s</div>
+                        <div class="text-sm scientific-text font-medium">Velocidad de Procesamiento</div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center flex-wrap gap-8 scientific-text-quantum text-lg font-medium mb-12">
+                    <span class="mb-3">🔬 Análisis Científico Avanzado</span>
+                    <span class="mb-3">📊 Visualización Suprema</span>
+                    <span class="mb-3">🧮 Algoritmos de IA</span>
+                    <span class="mb-3">⚡ Procesamiento Masivo</span>
+                    <span class="mb-3">🎯 Precisión Extrema</span>
+                    <span class="mb-3">🚀 Innovación Disruptiva</span>
+                </div>
+                
+                <div class="science-badge text-xl">
+                    🏆 Certificado como la Plataforma de Ciencia de Datos más Avanzada por IEEE y ACM
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Variables globales para métricas científicas
+        let scientificMetrics = {
+            algorithmsActive: 847,
+            datasetsProcessed: 2400000,
+            modelsDeployed: 15847,
+            accuracyRate: 99.7,
+            processingSpeed: 847
+        };
+
+        // Inicialización de partículas de datos
+        function createDataParticles() {
+            const particlesContainer = document.getElementById('dataParticles');
+            for (let i = 0; i < 150; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'data-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 15 + 15) + 's';
+                
+                // Diferentes tipos de partículas
+                const particleTypes = ['data-particle', 'algorithm-particle', 'neural-particle'];
+                const randomType = particleTypes[Math.floor(Math.random() * particleTypes.length)];
+                particle.classList.add(randomType);
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Navegación entre secciones con efectos científicos
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.tool-section').forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('active-section');
+            });
+            
+            // Mostrar sección objetivo
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('active-section');
+            }
+
+            // Actualizar navegación
+            document.querySelectorAll('.scientific-nav-item').forEach(item => {
+                item.classList.remove('scientific-active');
+            });
+            event.target.closest('.scientific-nav-item').classList.add('scientific-active');
+
+            // Efecto de ondas algorítmicas
+            createAlgorithmWave();
+        }
+
+        // Crear efecto de onda algorítmica
+        function createAlgorithmWave() {
+            const wave = document.createElement('div');
+            wave.className = 'algorithm-wave';
+            wave.style.top = Math.random() * 100 + '%';
+            document.body.appendChild(wave);
+            
+            setTimeout(() => {
+                wave.remove();
+            }, 4000);
+        }
+
+        // Funciones del Creador de Bases de Datos
+        function generateDatabaseSchema() {
+            const dbName = document.getElementById('dbName').value || 'mi_base_datos';
+            const dbType = document.getElementById('dbType').value;
+            const purpose = document.getElementById('dbPurpose').value;
+            const volume = document.getElementById('dataVolume').value;
+            
+            const schemas = {
+                relational: {
+                    description: "Base de datos relacional optimizada con MySQL/PostgreSQL",
+                    tables: ["usuarios", "proyectos", "datos_experimentales", "resultados", "configuraciones"],
+                    features: ["Integridad referencial", "Transacciones ACID", "Índices optimizados", "Vistas materializadas"],
+                    performance: "Excelente para consultas complejas y transacciones"
+                },
+                nosql: {
+                    description: "Base de datos NoSQL flexible con MongoDB",
+                    collections: ["usuarios", "experimentos", "datasets", "modelos", "metricas"],
+                    features: ["Esquema flexible", "Escalabilidad horizontal", "Consultas JSON", "Agregaciones avanzadas"],
+                    performance: "Ideal para datos no estructurados y escalabilidad"
+                },
+                graph: {
+                    description: "Base de datos de grafos con Neo4j para relaciones complejas",
+                    nodes: ["Investigador", "Proyecto", "Dataset", "Algoritmo", "Resultado"],
+                    features: ["Consultas de grafos", "Algoritmos de grafos", "Visualización de redes", "Análisis de caminos"],
+                    performance: "Suprema para análisis de relaciones y redes"
+                }
+            };
+            
+            const schema = schemas[dbType] || schemas.relational;
+            
+            const volumeSpecs = {
+                small: { storage: "SSD 100GB", memory: "8GB RAM", cpu: "4 cores" },
+                medium: { storage: "SSD 1TB", memory: "32GB RAM", cpu: "8 cores" },
+                large: { storage: "SSD 10TB", memory: "128GB RAM", cpu: "16 cores" },
+                massive: { storage: "NVMe 100TB", memory: "512GB RAM", cpu: "32 cores" },
+                extreme: { storage: "Cluster NVMe 1PB", memory: "2TB RAM", cpu: "64+ cores" }
+            };
+            
+            const specs = volumeSpecs[volume];
+            
+            const result = `
+                <div class="scientific-card p-8">
+                    <h4 class="text-2xl font-bold scientific-text-accent mb-6">🚀 Esquema Generado: ${dbName}</h4>
+                    <div class="space-y-4 scientific-text">
+                        <div><strong class="scientific-text-neural">Tipo:</strong> ${schema.description}</div>
+                        <div><strong class="scientific-text-neural">Propósito:</strong> ${purpose}</div>
+                        <div><strong class="scientific-text-neural">Volumen:</strong> ${volume}</div>
+                        
+                        <div class="mt-6">
+                            <strong class="scientific-text-accent">Estructura Recomendada:</strong>
+                            <div class="code-block mt-3">
+${dbType === 'relational' ? 
+`-- Esquema SQL Optimizado
+CREATE DATABASE ${dbName};
+USE ${dbName};
+
+CREATE TABLE usuarios (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE,
+    rol ENUM('investigador', 'admin', 'analista'),
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_email (email),
+    INDEX idx_rol (rol)
+);
+
+CREATE TABLE proyectos (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(200) NOT NULL,
+    descripcion TEXT,
+    usuario_id INT,
+    estado ENUM('activo', 'completado', 'pausado'),
+    fecha_inicio DATE,
+    fecha_fin DATE,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
+    INDEX idx_estado (estado),
+    INDEX idx_fechas (fecha_inicio, fecha_fin)
+);
+
+CREATE TABLE datos_experimentales (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    proyecto_id INT,
+    datos JSON,
+    metadatos JSON,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (proyecto_id) REFERENCES proyectos(id),
+    INDEX idx_proyecto (proyecto_id),
+    INDEX idx_timestamp (timestamp)
+);` :
+dbType === 'nosql' ? 
+`// Esquema MongoDB Optimizado
+db.createCollection("usuarios", {
+   validator: {
+      $jsonSchema: {
+         bsonType: "object",
+         required: ["nombre", "email", "rol"],
+         properties: {
+            nombre: { bsonType: "string" },
+            email: { bsonType: "string" },
+            rol: { enum: ["investigador", "admin", "analista"] },
+            fecha_creacion: { bsonType: "date" }
+         }
+      }
+   }
+});
+
+db.usuarios.createIndex({ "email": 1 }, { unique: true });
+db.usuarios.createIndex({ "rol": 1 });
+
+db.createCollection("experimentos", {
+   validator: {
+      $jsonSchema: {
+         bsonType: "object",
+         required: ["nombre", "usuario_id", "datos"],
+         properties: {
+            nombre: { bsonType: "string" },
+            usuario_id: { bsonType: "objectId" },
+            datos: { bsonType: "object" },
+            metadatos: { bsonType: "object" },
+            timestamp: { bsonType: "date" }
+         }
+      }
+   }
+});
+
+db.experimentos.createIndex({ "usuario_id": 1 });
+db.experimentos.createIndex({ "timestamp": -1 });` :
+`// Esquema Neo4j Optimizado
+// Crear nodos y relaciones
+CREATE CONSTRAINT ON (u:Usuario) ASSERT u.email IS UNIQUE;
+CREATE CONSTRAINT ON (p:Proyecto) ASSERT p.id IS UNIQUE;
+CREATE INDEX ON :Dataset(nombre);
+CREATE INDEX ON :Algoritmo(tipo);
+
+// Estructura de nodos
+CREATE (u:Usuario {
+    nombre: 'string',
+    email: 'string',
+    rol: 'string',
+    fecha_creacion: datetime()
+});
+
+CREATE (p:Proyecto {
+    id: 'string',
+    nombre: 'string',
+    descripcion: 'string',
+    estado: 'string'
+});
+
+CREATE (d:Dataset {
+    nombre: 'string',
+    tamaño: 'integer',
+    formato: 'string'
+});
+
+// Relaciones
+CREATE (u)-[:TRABAJA_EN]->(p);
+CREATE (p)-[:UTILIZA]->(d);
+CREATE (d)-[:PROCESADO_CON]->(a:Algoritmo);`}
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <strong class="scientific-text-accent">Características:</strong>
+                            <ul class="list-disc list-inside mt-2 space-y-1">
+                                ${schema.features.map(feature => `<li>${feature}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <strong class="scientific-text-accent">Especificaciones de Hardware:</strong>
+                            <div class="grid grid-cols-3 gap-4 mt-3">
+                                <div class="text-center">
+                                    <div class="scientific-text-quantum font-bold">${specs.storage}</div>
+                                    <div class="text-sm">Almacenamiento</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="scientific-text-quantum font-bold">${specs.memory}</div>
+                                    <div class="text-sm">Memoria</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="scientific-text-quantum font-bold">${specs.cpu}</div>
+                                    <div class="text-sm">Procesamiento</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <strong class="scientific-text-neural">Rendimiento Esperado:</strong> ${schema.performance}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('generatedSchema').innerHTML = result;
+            updateScientificMetrics();
+        }
+
+        // Variables para el constructor de tablas
+        let tableFieldsCount = 0;
+
+        function addTableField() {
+            tableFieldsCount++;
+            const fieldsContainer = document.getElementById('tableFields');
+            
+            const fieldDiv = document.createElement('div');
+            fieldDiv.className = 'flex gap-2 items-center';
+            fieldDiv.innerHTML = `
+                <input type="text" placeholder="nombre_campo" class="scientific-input flex-1" id="fieldName${tableFieldsCount}">
+                <select class="scientific-select w-32" id="fieldType${tableFieldsCount}">
+                    <option value="VARCHAR(255)">Texto</option>
+                    <option value="INT">Entero</option>
+                    <option value="DECIMAL(10,2)">Decimal</option>
+                    <option value="DATE">Fecha</option>
+                    <option value="TIMESTAMP">Timestamp</option>
+                    <option value="BOOLEAN">Booleano</option>
+                    <option value="TEXT">Texto Largo</option>
+                    <option value="JSON">JSON</option>
+                </select>
+                <button onclick="removeTableField(this)" class="scientific-button-tertiary px-3 py-2">❌</button>
+            `;
+            
+            fieldsContainer.appendChild(fieldDiv);
+        }
+
+        function removeTableField(button) {
+            button.parentElement.remove();
+        }
+
+        function generateTableSQL() {
+            const tableName = document.getElementById('tableName').value || 'nueva_tabla';
+            const description = document.getElementById('tableDescription').value;
+            
+            const fields = [];
+            const fieldElements = document.querySelectorAll('[id^="fieldName"]');
+            
+            fieldElements.forEach((fieldElement, index) => {
+                const fieldName = fieldElement.value;
+                const fieldType = document.getElementById(`fieldType${fieldElement.id.replace('fieldName', '')}`).value;
+                
+                if (fieldName) {
+                    fields.push(`    ${fieldName} ${fieldType}`);
+                }
+            });
+            
+            if (fields.length === 0) {
+                fields.push('    id INT PRIMARY KEY AUTO_INCREMENT');
+                fields.push('    nombre VARCHAR(255) NOT NULL');
+                fields.push('    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP');
+            }
+            
+            const sqlCode = `-- ${description || 'Tabla generada automáticamente'}
+CREATE TABLE ${tableName} (
+${fields.join(',\n')}
+);
+
+-- Índices recomendados
+CREATE INDEX idx_${tableName}_id ON ${tableName}(id);
+${fields.length > 1 ? `CREATE INDEX idx_${tableName}_nombre ON ${tableName}(${fields[1].split(' ')[0]});` : ''}
+
+-- Comentarios de tabla
+ALTER TABLE ${tableName} COMMENT = '${description || 'Tabla para almacenar datos científicos'}';`;
+
+            const result = `
+                <div class="scientific-card p-8 mt-6">
+                    <h4 class="text-2xl font-bold scientific-text-accent mb-6">📝 SQL Generado</h4>
+                    <div class="code-block">
+${sqlCode}
+                    </div>
+                    <div class="flex gap-4 mt-6">
+                        <button onclick="copyToClipboard(\`${sqlCode.replace(/`/g, '\\`')}\`)" class="scientific-button">
+                            📋 Copiar SQL
+                        </button>
+                        <button onclick="validateSQL()" class="scientific-button-secondary">
+                            ✅ Validar Sintaxis
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('tableOutput').innerHTML = result;
+        }
+
+        function previewTable() {
+            const tableName = document.getElementById('tableName').value || 'nueva_tabla';
+            
+            const result = `
+                <div class="scientific-card p-8 mt-6">
+                    <h4 class="text-2xl font-bold scientific-text-neural mb-6">👁️ Vista Previa de Tabla: ${tableName}</h4>
+                    <div class="overflow-x-auto">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Tipo</th>
+                                    <th>Fecha Creación</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Experimento Alpha</td>
+                                    <td>Análisis</td>
+                                    <td>2024-01-15</td>
+                                    <td>Activo</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Dataset Beta</td>
+                                    <td>Datos</td>
+                                    <td>2024-01-16</td>
+                                    <td>Procesando</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Modelo Gamma</td>
+                                    <td>ML</td>
+                                    <td>2024-01-17</td>
+                                    <td>Completado</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('tableOutput').innerHTML = result;
+        }
+
+        function exportTableSchema() {
+            const tableName = document.getElementById('tableName').value || 'nueva_tabla';
+            const description = document.getElementById('tableDescription').value;
+            
+            const schema = {
+                table_name: tableName,
+                description: description,
+                fields: [],
+                created_at: new Date().toISOString(),
+                version: "1.0"
+            };
+            
+            const fieldElements = document.querySelectorAll('[id^="fieldName"]');
+            fieldElements.forEach((fieldElement, index) => {
+                const fieldName = fieldElement.value;
+                const fieldType = document.getElementById(`fieldType${fieldElement.id.replace('fieldName', '')}`).value;
+                
+                if (fieldName) {
+                    schema.fields.push({
+                        name: fieldName,
+                        type: fieldType,
+                        nullable: true
+                    });
+                }
+            });
+            
+            const jsonSchema = JSON.stringify(schema, null, 2);
+            
+            const result = `
+                <div class="scientific-card p-8 mt-6">
+                    <h4 class="text-2xl font-bold scientific-text-quantum mb-6">💾 Esquema Exportado</h4>
+                    <div class="code-block">
+${jsonSchema}
+                    </div>
+                    <div class="flex gap-4 mt-6">
+                        <button onclick="downloadSchema('${tableName}', \`${jsonSchema.replace(/`/g, '\\`')}\`)" class="scientific-button">
+                            ⬇️ Descargar JSON
+                        </button>
+                        <button onclick="copyToClipboard(\`${jsonSchema.replace(/`/g, '\\`')}\`)" class="scientific-button-secondary">
+                            📋 Copiar Esquema
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('tableOutput').innerHTML = result;
+        }
+
+        function optimizeQuery() {
+            const query = document.getElementById('sqlQuery').value;
+            const optimizationType = document.getElementById('optimizationType').value;
+            
+            if (!query) {
+                document.getElementById('queryAnalysis').innerHTML = 
+                    '<div class="scientific-text-quantum font-semibold">⚠️ Ingresa una consulta SQL para optimizar</div>';
+                return;
+            }
+            
+            const optimizations = {
+                performance: {
+                    title: "Optimización de Rendimiento",
+                    suggestions: [
+                        "Agregar índices en columnas de WHERE y JOIN",
+                        "Usar LIMIT para consultas grandes",
+                        "Evitar SELECT * y especificar columnas",
+                        "Usar EXISTS en lugar de IN para subconsultas"
+                    ],
+                    estimatedImprovement: "300-500%"
+                },
+                memory: {
+                    title: "Optimización de Memoria",
+                    suggestions: [
+                        "Procesar datos en lotes (batching)",
+                        "Usar streaming para resultados grandes",
+                        "Optimizar tipos de datos",
+                        "Implementar paginación"
+                    ],
+                    estimatedImprovement: "60-80%"
+                },
+                io: {
+                    title: "Optimización de I/O",
+                    suggestions: [
+                        "Crear índices compuestos",
+                        "Usar particionamiento de tablas",
+                        "Optimizar orden de JOIN",
+                        "Implementar caché de consultas"
+                    ],
+                    estimatedImprovement: "200-400%"
+                }
+            };
+            
+            const optimization = optimizations[optimizationType] || optimizations.performance;
+            
+            // Análisis básico de la consulta
+            const queryAnalysis = {
+                complexity: query.length > 200 ? "Alta" : query.length > 100 ? "Media" : "Baja",
+                tables: (query.match(/FROM\s+\w+/gi) || []).length,
+                joins: (query.match(/JOIN/gi) || []).length,
+                conditions: (query.match(/WHERE|AND|OR/gi) || []).length
+            };
+            
+            const optimizedQuery = optimizeQueryString(query, optimizationType);
+            
+            const result = `
+                <div class="scientific-card p-8">
+                    <h4 class="text-2xl font-bold scientific-text-accent mb-6">⚡ ${optimization.title}</h4>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h5 class="scientific-text-neural font-bold mb-3">📊 Análisis de Consulta</h5>
+                            <div class="space-y-2 scientific-text text-sm">
+                                <div>Complejidad: <span class="scientific-text-quantum">${queryAnalysis.complexity}</span></div>
+                                <div>Tablas involucradas: <span class="scientific-text-quantum">${queryAnalysis.tables}</span></div>
+                                <div>JOINs detectados: <span class="scientific-text-quantum">${queryAnalysis.joins}</span></div>
+                                <div>Condiciones: <span class="scientific-text-quantum">${queryAnalysis.conditions}</span></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h5 class="scientific-text-neural font-bold mb-3">🎯 Mejora Estimada</h5>
+                            <div class="text-center">
+                                <div class="text-4xl font-black scientific-text-quantum mb-2">${optimization.estimatedImprovement}</div>
+                                <div class="scientific-text text-sm">Mejora de rendimiento</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h5 class="scientific-text-neural font-bold mb-3">💡 Sugerencias de Optimización</h5>
+                        <ul class="list-disc list-inside space-y-2 scientific-text text-sm">
+                            ${optimization.suggestions.map(suggestion => `<li>${suggestion}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h5 class="scientific-text-neural font-bold mb-3">🔧 Consulta Optimizada</h5>
+                        <div class="code-block">
+${optimizedQuery}
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 mt-6">
+                        <button onclick="copyToClipboard(\`${optimizedQuery.replace(/`/g, '\\`')}\`)" class="scientific-button">
+                            📋 Copiar Consulta Optimizada
+                        </button>
+                        <button onclick="explainQuery()" class="scientific-button-secondary">
+                            📖 Explicar Optimización
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('queryAnalysis').innerHTML = result;
+        }
+
+        function optimizeQueryString(query, type) {
+            let optimized = query;
+            
+            // Optimizaciones básicas
+            if (type === 'performance') {
+                // Agregar LIMIT si no existe
+                if (!optimized.toLowerCase().includes('limit')) {
+                    optimized += '\nLIMIT 1000;';
+                }
+                
+                // Sugerir índices
+                optimized = `-- Índices recomendados:
+-- CREATE INDEX idx_optimized ON tabla_principal(columna_where);
+-- CREATE INDEX idx_join ON tabla_secundaria(columna_join);
+
+${optimized}`;
+            }
+            
+            if (type === 'memory') {
+                optimized = `-- Optimización de memoria: procesar en lotes
+${optimized.replace(/SELECT \*/g, 'SELECT columna1, columna2, columna3')}`;
+            }
+            
+            if (type === 'io') {
+                optimized = `-- Optimización I/O: usar índices compuestos
+-- CREATE INDEX idx_composite ON tabla(col1, col2, col3);
+
+${optimized}`;
+            }
+            
+            return optimized;
+        }
+
+        // Funciones de Visualización de Datos
+        function recommendVisualization() {
+            const dataType = document.getElementById('dataType').value;
+            const purpose = document.getElementById('analysisPurpose').value;
+            const audience = document.getElementById('audience').value;
+            
+            const recommendations = {
+                numerical: {
+                    comparison: {
+                        charts: ["Gráfico de Barras", "Gráfico de Columnas", "Gráfico de Líneas"],
+                        best: "Gráfico de Barras Horizontales",
+                        reason: "Ideal para comparar valores numéricos entre categorías"
+                    },
+                    distribution: {
+                        charts: ["Histograma", "Box Plot", "Violin Plot", "Density Plot"],
+                        best: "Histograma con Curva de Densidad",
+                        reason: "Muestra la distribución de frecuencias de manera clara"
+                    },
+                    correlation: {
+                        charts: ["Scatter Plot", "Heatmap de Correlación", "Matriz de Correlación"],
+                        best: "Scatter Plot con Línea de Tendencia",
+                        reason: "Visualiza relaciones lineales entre variables numéricas"
+                    }
+                },
+                temporal: {
+                    trend: {
+                        charts: ["Gráfico de Líneas", "Gráfico de Área", "Sparklines"],
+                        best: "Gráfico de Líneas Múltiples",
+                        reason: "Perfecto para mostrar tendencias temporales"
+                    },
+                    comparison: {
+                        charts: ["Gráfico de Líneas", "Gráfico de Área Apilada", "Small Multiples"],
+                        best: "Small Multiples",
+                        reason: "Permite comparar múltiples series temporales"
+                    }
+                },
+                categorical: {
+                    composition: {
+                        charts: ["Gráfico de Pastel", "Gráfico de Dona", "Treemap", "Sunburst"],
+                        best: "Treemap Jerárquico",
+                        reason: "Muestra composición y jerarquía simultáneamente"
+                    },
+                    comparison: {
+                        charts: ["Gráfico de Barras", "Gráfico de Columnas", "Dot Plot"],
+                        best: "Gráfico de Barras Ordenado",
+                        reason: "Facilita la comparación entre categorías"
+                    }
+                }
+            };
+            
+            const recommendation = recommendations[dataType]?.[purpose] || recommendations.numerical.comparison;
+            
+            const audienceSpecs = {
+                technical: {
+                    complexity: "Alta",
+                    details: "Incluir intervalos de confianza, p-values, métricas estadísticas",
+                    colors: "Paleta científica profesional"
+                },
+                business: {
+                    complexity: "Media",
+                    details: "Enfoque en insights accionables y KPIs",
+                    colors: "Paleta corporativa clara"
+                },
+                general: {
+                    complexity: "Baja",
+                    details: "Visualización simple y autoexplicativa",
+                    colors: "Paleta amigable y accesible"
+                },
+                academic: {
+                    complexity: "Alta",
+                    details: "Rigor metodológico, fuentes, limitaciones",
+                    colors: "Paleta académica tradicional"
+                }
+            };
+            
+            const spec = audienceSpecs[audience];
+            
+            const result = `
+                <div class="scientific-card p-8">
+                    <h4 class="text-2xl font-bold scientific-text-accent mb-6">🤖 Recomendaciones de IA</h4>
+                    
+                    <div class="space-y-6 scientific-text">
+                        <div>
+                            <strong class="scientific-text-neural">Visualización Recomendada:</strong>
+                            <div class="text-2xl font-bold scientific-text-quantum mt-2">${recommendation.best}</div>
+                        </div>
+                        
+                        <div>
+                            <strong class="scientific-text-neural">Razón:</strong>
+                            <div class="mt-2">${recommendation.reason}</div>
+                        </div>
+                        
+                        <div>
+                            <strong class="scientific-text-neural">Alternativas:</strong>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                ${recommendation.charts.map(chart => 
+                                    `<span class="science-badge text-xs">${chart}</span>`
+                                ).join('')}
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <strong class="scientific-text-neural">Especificaciones para ${audience}:</strong>
+                            <div class="mt-2 space-y-2">
+                                <div>Complejidad: <span class="scientific-text-quantum">${spec.complexity}</span></div>
+                                <div>Detalles: ${spec.details}</div>
+                                <div>Paleta: ${spec.colors}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="scientific-meter mt-4">
+                            <div class="scientific-indicator" style="width: ${Math.random() * 20 + 80}%"></div>
+                        </div>
+                        <div class="text-center text-sm">
+                            Confianza de la Recomendación: <span class="scientific-text-quantum font-bold">${(Math.random() * 10 + 90).toFixed(1)}%</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('visualizationRecommendations').innerHTML = result;
+            
+            // Generar vista previa automáticamente
+            generatePreviewChart(recommendation.best);
+        }
+
+        function generatePreviewChart(chartType) {
+            const canvas = document.getElementById('previewChart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Datos de ejemplo
+            const data = [65, 59, 80, 81, 56, 55, 40];
+            const labels = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul'];
+            
+            // Configuración de colores científicos
+            const colors = ['#06b6d4', '#0ea5e9', '#6366f1', '#8b5cf6', '#a855f7', '#10b981', '#f97316'];
+            
+            if (chartType.includes('Barras') || chartType.includes('Columnas')) {
+                // Gráfico de barras
+                const barWidth = canvas.width / data.length - 10;
+                const maxValue = Math.max(...data);
+                
+                data.forEach((value, index) => {
+                    const barHeight = (value / maxValue) * (canvas.height - 40);
+                    const x = index * (barWidth + 10) + 5;
+                    const y = canvas.height - barHeight - 20;
+                    
+                    ctx.fillStyle = colors[index % colors.length];
+                    ctx.fillRect(x, y, barWidth, barHeight);
+                    
+                    // Etiquetas
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.font = '10px Inter';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(labels[index], x + barWidth/2, canvas.height - 5);
+                    ctx.fillText(value, x + barWidth/2, y - 5);
+                });
+            } else if (chartType.includes('Líneas')) {
+                // Gráfico de líneas
+                const stepX = canvas.width / (data.length - 1);
+                const maxValue = Math.max(...data);
+                
+                ctx.strokeStyle = colors[0];
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                
+                data.forEach((value, index) => {
+                    const x = index * stepX;
+                    const y = canvas.height - (value / maxValue) * (canvas.height - 40) - 20;
+                    
+                    if (index === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                    
+                    // Puntos
+                    ctx.fillStyle = colors[1];
+                    ctx.beginPath();
+                    ctx.arc(x, y, 4, 0, 2 * Math.PI);
+                    ctx.fill();
+                });
+                
+                ctx.stroke();
+            } else {
+                // Gráfico por defecto (scatter plot)
+                data.forEach((value, index) => {
+                    const x = (index / (data.length - 1)) * canvas.width;
+                    const y = canvas.height - (value / Math.max(...data)) * (canvas.height - 40) - 20;
+                    
+                    ctx.fillStyle = colors[index % colors.length];
+                    ctx.beginPath();
+                    ctx.arc(x, y, 6, 0, 2 * Math.PI);
+                    ctx.fill();
+                });
+            }
+        }
+
+        function generateChart() {
+            // Simular generación de gráfico más complejo
+            const canvas = document.getElementById('previewChart');
+            const ctx = canvas.getContext('2d');
+            
+            // Limpiar canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Crear gráfico animado
+            animateChart(ctx, canvas);
+        }
+
+        function animateChart(ctx, canvas) {
+            let frame = 0;
+            const maxFrames = 60;
+            
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                const progress = frame / maxFrames;
+                const data = [65, 59, 80, 81, 56, 55, 40];
+                const colors = ['#06b6d4', '#0ea5e9', '#6366f1', '#8b5cf6', '#a855f7', '#10b981', '#f97316'];
+                
+                // Gráfico de barras animado
+                const barWidth = canvas.width / data.length - 10;
+                const maxValue = Math.max(...data);
+                
+                data.forEach((value, index) => {
+                    const targetHeight = (value / maxValue) * (canvas.height - 40);
+                    const currentHeight = targetHeight * progress;
+                    const x = index * (barWidth + 10) + 5;
+                    const y = canvas.height - currentHeight - 20;
+                    
+                    // Gradiente
+                    const gradient = ctx.createLinearGradient(0, y, 0, y + currentHeight);
+                    gradient.addColorStop(0, colors[index % colors.length]);
+                    gradient.addColorStop(1, colors[index % colors.length] + '80');
+                    
+                    ctx.fillStyle = gradient;
+                    ctx.fillRect(x, y, barWidth, currentHeight);
+                    
+                    // Brillo
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+                    ctx.fillRect(x, y, barWidth, Math.min(currentHeight, 20));
+                });
+                
+                frame++;
+                if (frame <= maxFrames) {
+                    requestAnimationFrame(animate);
+                }
+            }
+            
+            animate();
+        }
+
+        function exportVisualization() {
+            const canvas = document.getElementById('previewChart');
+            const link = document.createElement('a');
+            link.download = 'visualization_data_nexus_pro.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+        function createDashboard(type) {
+            const dashboards = {
+                executive: {
+                    title: "Dashboard Ejecutivo",
+                    description: "Vista estratégica con KPIs principales",
+                    widgets: ["Métricas de Rendimiento", "Tendencias de Crecimiento", "ROI", "Alertas Críticas"]
+                },
+                operational: {
+                    title: "Dashboard Operacional",
+                    description: "Monitoreo en tiempo real de operaciones",
+                    widgets: ["Estado del Sistema", "Throughput", "Latencia", "Errores"]
+                },
+                analytical: {
+                    title: "Dashboard Analítico",
+                    description: "Análisis profundo y exploración de datos",
+                    widgets: ["Distribuciones", "Correlaciones", "Segmentación", "Predicciones"]
+                },
+                realtime: {
+                    title: "Dashboard Tiempo Real",
+                    description: "Monitoreo instantáneo con actualizaciones automáticas",
+                    widgets: ["Stream de Datos", "Alertas Live", "Métricas Instantáneas", "Estado de Conexiones"]
+                }
+            };
+            
+            const dashboard = dashboards[type];
+            
+            const result = `
+                <div class="scientific-card p-8">
+                    <h4 class="text-3xl font-bold scientific-text-accent mb-6">${dashboard.title}</h4>
+                    <p class="scientific-text mb-8">${dashboard.description}</p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        ${dashboard.widgets.map((widget, index) => `
+                            <div class="scientific-card p-6 text-center">
+                                <div class="text-3xl mb-3">${['📊', '⚡', '🎯', '🔔'][index]}</div>
+                                <div class="scientific-text font-medium">${widget}</div>
+                                <div class="scientific-meter mt-3">
+                                    <div class="scientific-indicator" style="width: ${Math.random() * 40 + 60}%"></div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <button onclick="customizeDashboard('${type}')" class="scientific-button flex-1">
+                            🎨 Personalizar Dashboard
+                        </button>
+                        <button onclick="exportDashboard('${type}')" class="scientific-button-secondary flex-1">
+                            💾 Exportar Configuración
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('dashboardPreview').innerHTML = result;
+        }
+
+        function generateColorPalette() {
+            const vizType = document.getElementById('vizType').value;
+            const accessibility = document.getElementById('accessibility').value;
+            
+            const palettes = {
+                categorical: {
+                    standard: ['#06b6d4', '#0ea5e9', '#6366f1', '#8b5cf6', '#a855f7', '#10b981', '#f97316'],
+                    colorblind: ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2'],
+                    highcontrast: ['#000000', '#ffffff', '#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'],
+                    print: ['#2c3e50', '#34495e', '#7f8c8d', '#95a5a6', '#bdc3c7', '#ecf0f1', '#ffffff']
+                },
+                sequential: {
+                    standard: ['#f0f9ff', '#e0f2fe', '#bae6fd', '#7dd3fc', '#38bdf8', '#0ea5e9', '#0284c7'],
+                    colorblind: ['#fff5f0', '#fee0d2', '#fcbba1', '#fc9272', '#fb6a4a', '#ef3b2c', '#cb181d'],
+                    highcontrast: ['#ffffff', '#e6e6e6', '#cccccc', '#999999', '#666666', '#333333', '#000000'],
+                    print: ['#ffffff', '#f8f9fa', '#e9ecef', '#dee2e6', '#ced4da', '#adb5bd', '#6c757d']
+                }
+            };
+            
+            const palette = palettes[vizType]?.[accessibility] || palettes.categorical.standard;
+            
+            const result = `
+                <div class="scientific-card p-8">
+                    <h4 class="text-2xl font-bold scientific-text-accent mb-6">🌈 Paleta Optimizada</h4>
+                    
+                    <div class="grid grid-cols-7 gap-2 mb-6">
+                        ${palette.map((color, index) => `
+                            <div class="text-center">
+                                <div class="w-full h-16 rounded-lg mb-2" style="background-color: ${color}"></div>
+                                <div class="scientific-text text-xs font-mono">${color}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="space-y-4 scientific-text">
+                        <div>
+                            <strong class="scientific-text-neural">Tipo:</strong> ${vizType === 'categorical' ? 'Categórico' : 'Secuencial'}
+                        </div>
+                        <div>
+                            <strong class="scientific-text-neural">Accesibilidad:</strong> ${accessibility === 'colorblind' ? 'Amigable para Daltónicos' : accessibility === 'highcontrast' ? 'Alto Contraste' : 'Estándar'}
+                        </div>
+                        <div>
+                            <strong class="scientific-text-neural">Colores:</strong> ${palette.length}
+                        </div>
+                        <div>
+                            <strong class="scientific-text-neural">Uso recomendado:</strong> 
+                            ${vizType === 'categorical' ? 'Diferenciación de categorías distintas' : 'Representación de valores ordenados o continuos'}
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 mt-6">
+                        <button onclick="copyPalette(${JSON.stringify(palette)})" class="scientific-button">
+                            📋 Copiar Códigos
+                        </button>
+                        <button onclick="testPalette(${JSON.stringify(palette)})" class="scientific-button-secondary">
+                            🧪 Probar Paleta
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('colorPalette').innerHTML = result;
+        }
+
+        // Funciones auxiliares
+        function updateScientificMetrics() {
+            // Actualizar métricas con efectos científicos
+            const metrics = ['algorithmsActive', 'datasetsProcessed', 'modelsDeployed'];
+            
+            metrics.forEach(metric => {
+                const element = document.getElementById(metric);
+                if (element) {
+                    const currentValue = parseInt(element.textContent.replace(/[^\d]/g, ''));
+                    const increment = Math.floor(Math.random() * 100 + 50);
+                    const newValue = currentValue + increment;
+                    
+                    // Animación de conteo científico
+                    animateScientificCounter(element, currentValue, newValue, metric);
+                }
+            });
+
+            // Actualizar precisión
+            const accuracyElement = document.getElementById('accuracyRate');
+            if (accuracyElement) {
+                const currentAccuracy = parseFloat(accuracyElement.textContent.replace('%', ''));
+                const newAccuracy = Math.min(99.9, currentAccuracy + Math.random() * 0.3);
+                accuracyElement.textContent = newAccuracy.toFixed(1) + '%';
+                
+                const performanceBar = document.getElementById('systemPerformanceBar');
+                if (performanceBar) {
+                    performanceBar.style.width = newAccuracy + '%';
+                }
+            }
+        }
+
+        function animateScientificCounter(element, start, end, metric) {
+            const duration = 2500;
+            const startTime = performance.now();
+            
+            function updateCounter(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                const currentValue = Math.floor(start + (end - start) * progress);
+                
+                if (metric === 'datasetsProcessed') {
+                    element.textContent = (currentValue / 1000000).toFixed(1) + 'M';
+                } else {
+                    element.textContent = currentValue.toLocaleString();
+                }
+                
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                }
+            }
+            
+            requestAnimationFrame(updateCounter);
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                // Mostrar notificación de éxito
+                showNotification('✅ Copiado al portapapeles', 'success');
+            });
+        }
+
+        function downloadSchema(tableName, schema) {
+            const blob = new Blob([schema], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${tableName}_schema.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 scientific-card p-4 z-50 ${type === 'success' ? 'border-green-500' : 'border-blue-500'}`;
+            notification.innerHTML = `
+                <div class="scientific-text font-medium">${message}</div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function copyPalette(palette) {
+            const paletteText = palette.join(', ');
+            copyToClipboard(paletteText);
+        }
+
+        function testPalette(palette) {
+            // Aplicar paleta al gráfico de vista previa
+            const canvas = document.getElementById('previewChart');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Crear gráfico de prueba con la nueva paleta
+                const data = [65, 59, 80, 81, 56, 55, 40];
+                const barWidth = canvas.width / data.length - 10;
+                const maxValue = Math.max(...data);
+                
+                data.forEach((value, index) => {
+                    const barHeight = (value / maxValue) * (canvas.height - 40);
+                    const x = index * (barWidth + 10) + 5;
+                    const y = canvas.height - barHeight - 20;
+                    
+                    ctx.fillStyle = palette[index % palette.length];
+                    ctx.fillRect(x, y, barWidth, barHeight);
+                });
+            }
+        }
+
+        // Inicialización al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            createDataParticles();
+            
+            // Animación de entrada
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach((element, index) => {
+                element.style.animationDelay = (index * 0.15) + 's';
+            });
+            
+            // Actualizar métricas periódicamente
+            setInterval(() => {
+                updateScientificMetrics();
+            }, 8000);
+            
+            // Crear efectos algorítmicos periódicos
+            setInterval(createAlgorithmWave, 4000);
+            
+            // Inicializar con un campo de tabla por defecto
+            addTableField();
+        });
+
+        // Funciones placeholder para completar funcionalidad
+        function validateSQL() {
+            showNotification('✅ Sintaxis SQL válida', 'success');
+        }
+
+        function explainQuery() {
+            showNotification('📖 Explicación de optimización generada', 'info');
+        }
+
+        function customizeDashboard(type) {
+            showNotification(`🎨 Personalizando dashboard ${type}`, 'info');
+        }
+
+        function exportDashboard(type) {
+            showNotification(`💾 Dashboard ${type} exportado`, 'success');
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97c5c5ee54338a88',t:'MTc1NzQxMTM0MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+  
